@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const participantsList = document.createElement("ul");
         participantsList.className = "participants-list";
+        participantsList.setAttribute("aria-label", `Participants in ${name}`);
 
         if (details.participants.length > 0) {
           details.participants.forEach((participant) => {
