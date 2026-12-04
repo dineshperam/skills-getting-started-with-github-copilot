@@ -66,9 +66,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (details.participants.length > 0) {
           details.participants.forEach((participant) => {
             const listItem = document.createElement("li");
+            const participantRow = document.createElement("div");
+            participantRow.className = "participant-row";
+
             const participantName = document.createElement("span");
             participantName.textContent = participant;
-            listItem.appendChild(participantName);
+            participantRow.appendChild(participantName);
 
             const removeButton = document.createElement("button");
             removeButton.type = "button";
@@ -81,7 +84,8 @@ document.addEventListener("DOMContentLoaded", () => {
               </svg>
             `;
             removeButton.addEventListener("click", () => unregisterParticipant(name, participant));
-            listItem.appendChild(removeButton);
+            participantRow.appendChild(removeButton);
+            listItem.appendChild(participantRow);
             participantsList.appendChild(listItem);
           });
         } else {
